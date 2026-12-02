@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌡️ Temperature Converter</h1>
+        <p>Convert temperature easily!</p>
+
+        <input type="number" id="temperature" placeholder="Enter temperature">
+
+        <select id="fromUnit">
+            <option value="Celsius">Celsius (°C)</option>
+            <option value="Fahrenheit">Fahrenheit (°F)</option>
+            <option value="Kelvin">Kelvin (K)</option>
+        </select>
+
+        <select id="toUnit">
+            <option value="Fahrenheit">Fahrenheit (°F)</option>
+            <option value="Celsius">Celsius (°C)</option>
+            <option value="Kelvin">Kelvin (K)</option>
+        </select>
+
+        <button onclick="convertTemperature()">Convert</button>
+
+        <h2 id="result">Result will appear here</h2>
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const temp = parseFloat(document.getElementById("temperature").value);
+            const from = document.getElementById("fromUnit").value;
+            const to = document.getElementById("toUnit").value;
+            const result = document.getElementById("result");
+
+            if (isNaN(temp)) {
+                result.innerText = "Please enter a temperature!";
+                return;
+            }
+
+            let celsius;
+
+            if (from === "Celsius") {
+                celsius = temp;
+            } else if (from === "Fahrenheit") {
+                celsius = (temp - 32) * 5 / 9;
+            } else {
+                celsius = temp - 273.15;
+            }
+
+            let converted;
+
+            if (to === "Celsius") {
+                converted = celsius;
+            } else if (to === "Fahrenheit") {
+                converted = (celsius * 9 / 5) + 32;
+            } else {
+                converted = celsius + 273.15;
+            }
+
+            result.innerText = "Result: " + converted.toFixed(2) + " " + to;
+        }
+    </script>
+
+</body>
+</html>
